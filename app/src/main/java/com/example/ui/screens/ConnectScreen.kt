@@ -454,6 +454,12 @@ fun ConnectScreen(
                     color = MaterialTheme.colorScheme.primary
                 )
 
+                Text(
+                    text = selectedPlatform.saveHint,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
                 // Run command box with quick copy
                 Row(
                     modifier = Modifier
