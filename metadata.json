@@ -1,0 +1,6 @@
+{
+  "name": "DeckPC",
+  "description": "Convierte tu teléfono antiguo en un panel de control para cualquier PC con controles de música y atajos de teclado personalizados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeckPC</string>
+
+    <!-- Navegación -->
+    <string name="nav_panel">Panel</string>
+    <string name="nav_media">Música</string>
+    <string name="nav_shortcuts">Atajos</string>
+    <string name="nav_connect">Conectar</string>
+
+    <!-- Estado de conexión -->
+    <string name="status_connected">Conectado</string>
+    <string name="status_connecting">Conectando…</string>
+    <string name="status_disconnected">Sin conexión</string>
+    <string name="status_error">Error de red</string>
+    <string name="status_no_pc_configured">Sin PC vinculado</string>
+
+    <!-- Panel principal -->
+    <string name="panel_keep_screen_on">Mantener pantalla encendida</string>
+    <string name="panel_edit_mode">Modo edición</string>
+    <string name="panel_add_shortcut">Nuevo atajo</string>
+    <string name="panel_empty_title">Sin atajos en este perfil</string>
+    <string name="panel_empty_desc">Agrega tu primer atajo de teclado para empezar a controlar tu PC con un toque.</string>
+    <string name="panel_connect_hint">Conecta tu PC en la pestaña Conectar para enviar comandos reales.</string>
+
+    <!-- Control multimedia -->
+    <string name="media_title">Control de música</string>
+    <string name="media_no_track">Sin reproducción</string>
+    <string name="media_connect_prompt">Vincula tu PC para ver y controlar la reproducción actual</string>
+    <string name="media_previous">Pista anterior</string>
+    <string name="media_play_pause">Reproducir o pausar</string>
+    <string name="media_play">Reproducir</string>
+    <string name="media_pause">Pausar</string>
+    <string name="media_next">Siguiente pista</string>
+    <string name="media_stop">Detener</string>
+    <string name="media_shuffle">Aleatorio</string>
+    <string name="media_repeat">Repetir</string>
+    <string name="media_volume">Volumen</string>
+    <string name="media_mute">Silenciar</string>
+    <string name="media_unmute">Activar sonido</string>
+    <string name="media_volume_down">Bajar volumen</string>
+    <string name="media_volume_up">Subir volumen</string>
+    <string name="media_system_audio">Audio del PC</string>
+
+    <!-- Atajos -->
+    <string name="shortcuts_title">Atajos y perfiles</string>
+    <string name="shortcuts_search_hint">Buscar atajo o tecla…</string>
+    <string name="shortcuts_new_profile">Nuevo perfil</string>
+    <string name="shortcuts_edit">Editar</string>
+    <string name="shortcuts_delete">Eliminar</string>
+    <string name="shortcuts_save">Guardar atajo</string>
+    <string name="shortcuts_cancel">Cancelar</string>
+    <string name="shortcuts_create_title">Crear atajo</string>
+    <string name="shortcuts_edit_title">Editar atajo</string>
+    <string name="shortcuts_name_label">Nombre del botón</string>
+    <string name="shortcuts_name_placeholder">Ej. Silenciar mic.</string>
+    <string name="shortcuts_modifiers_label">Modificadores</string>
+    <string name="shortcuts_key_label">Tecla principal</string>
+    <string name="shortcuts_key_placeholder">Ej. M, C, F11, Space</string>
+    <string name="shortcuts_icon_label">Icono</string>
+    <string name="shortcuts_color_label">Color de acento</string>
+    <string name="shortcuts_profile_label">Perfil</string>
+    <string name="shortcuts_preview_label">Vista previa</string>
+    <string name="shortcuts_all">Todos</string>
+    <string name="shortcuts_delete_confirm_title">¿Eliminar atajo?</string>
+    <string name="shortcuts_delete_confirm_desc">Esta acción quitará el botón de tu panel de control.</string>
+    <string name="shortcuts_empty_search">No se encontraron atajos para esta búsqueda.</string>
+
+    <!-- Perfiles -->
+    <string name="profile_dialog_title">Crear perfil</string>
+    <string name="profile_name_label">Nombre del perfil</string>
+    <string name="profile_name_placeholder">Ej. Streaming, Diseño</string>
+    <string name="profile_delete_confirm">¿Eliminar este perfil y sus atajos?</string>
+
+    <!-- Conectar PC -->
+    <string name="connect_title">Conectar PC</string>
+    <string name="connect_subtitle">Usa tu red Wi-Fi local sin depender de la nube</string>
+    <string name="connect_add_pc">Agregar PC</string>
+    <string name="connect_edit_pc">Editar PC</string>
+    <string name="connect_alias_label">Nombre del equipo</string>
+    <string name="connect_alias_placeholder">Ej. PC Escritorio</string>
+    <string name="connect_host_label">Dirección IP o host</string>
+    <string name="connect_host_placeholder">Ej. 192.168.1.42</string>
+    <string name="connect_port_label">Puerto</string>
+    <string name="connect_token_label">Token de seguridad (opcional)</string>
+    <string name="connect_token_placeholder">Déjalo vacío si no usas PIN</string>
+    <string name="connect_test">Probar conexión</string>
+    <string name="connect_discover">Buscar en Wi-Fi</string>
+    <string name="connect_discovering">Buscando equipos DeckPC…</string>
+    <string name="connect_no_discovered">No se encontraron servidores en la red local todavía.</string>
+    <string name="connect_saved_pcs">Equipos guardados</string>
+    <string name="connect_no_pcs_title">Ningún PC configurado</string>
+    <string name="connect_no_pcs_desc">Agrega la IP local de tu ordenador o búscalo en tu red Wi-Fi.</string>
+    <string name="connect_script_title">Servidor para cualquier terminal</string>
+    <string name="connect_script_desc">Sin Python ni instalaciones extra. Elige PowerShell (Windows), Node.js o Bash (macOS/Linux).</string>
+    <string name="connect_copy_script">Copiar script</string>
+    <string name="connect_share_script">Compartir</string>
+    <string name="connect_script_copied">Script copiado al portapapeles</string>
+    <string name="connect_command_copied">Comando copiado</string>
+    <string name="connect_active">Activo</string>
+    <string name="connect_reconnect">Reconectar</string>
+    <string name="connect_disconnect">Desconectar</string>
+    <string name="connect_guide_title">Guía rápida de conexión</string>
+    <string name="connect_guide_subtitle">4 pasos para vincular tu computadora</string>
+    <string name="connect_guide_step1_title">Misma red Wi-Fi</string>
+    <string name="connect_guide_step1_desc">Conecta este teléfono y tu computadora al mismo Wi-Fi.</string>
+    <string name="connect_guide_step2_title">Ejecuta el script en tu terminal</string>
+    <string name="connect_guide_step2_desc">Elige abajo PowerShell (Windows), Node.js o Bash (Mac/Linux), guarda el archivo y ejecútalo. No necesitas Python.</string>
+    <string name="connect_guide_step3_title">Revisa la dirección IP</string>
+    <string name="connect_guide_step3_desc">La terminal del PC te mostrará una dirección parecida a 192.168.1.42:8765.</string>
+    <string name="connect_guide_step4_title">Vincula y prueba</string>
+    <string name="connect_guide_step4_desc">Toca «Agregar PC», escribe esa IP y pulsa «Probar conexión».</string>
+    <string name="connect_guide_tip">¿No conecta? Permite el puerto 8765 en el firewall de tu PC y verifica que ambos estén en la misma red.</string>
+
+    <!-- Preferencias -->
+    <string name="prefs_title">Preferencias del panel</string>
+    <string name="prefs_keep_screen">Mantener pantalla encendida</string>
+    <string name="prefs_keep_screen_desc">Ideal al dejar el teléfono fijo sobre tu escritorio</string>
+    <string name="prefs_haptics">Respuesta háptica</string>
+    <string name="prefs_haptics_desc">Vibración sutil al pulsar cada tecla del panel</string>
+    <string name="prefs_columns">Columnas de botones</string>
+    <string name="prefs_columns_auto">Auto</string>
+    <string name="prefs_theme">Tema visual</string>
+    <string name="prefs_theme_dark">Oscuro</string>
+    <string name="prefs_theme_light">Claro</string>
+    <string name="prefs_theme_system">Sistema</string>
+</resources>
