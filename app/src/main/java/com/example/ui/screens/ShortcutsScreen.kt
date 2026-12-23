@@ -261,7 +261,7 @@ fun ShortcutsScreen(
                     },
                     modifier = Modifier.testTag("save_profile_button")
                 ) {
-                    Text("Crear")
+                    Text(stringResource(R.string.action_create))
                 }
             }
         )
@@ -270,7 +270,7 @@ fun ShortcutsScreen(
     profileToDelete?.let { profile ->
         AlertDialog(
             onDismissRequest = { profileToDelete = null },
-            title = { Text("Eliminar «${profile.name}»") },
+            title = { Text(stringResource(R.string.action_delete_named, profile.name)) },
             text = { Text(stringResource(R.string.profile_delete_confirm)) },
             dismissButton = {
                 TextButton(onClick = { profileToDelete = null }) {

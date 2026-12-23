@@ -6,6 +6,7 @@ import com.example.data.local.DeckPrefsData
 import com.example.data.local.DeckProfileEntity
 import com.example.data.local.PcHostEntity
 import com.example.data.local.ShortcutEntity
+import com.example.data.model.AppLanguage
 import com.example.data.model.HotkeyFormatter
 import com.example.data.model.MediaAction
 import com.example.data.model.ThemeMode
@@ -133,4 +134,5 @@ class DeckRepository(
     suspend fun setHapticsEnabled(enabled: Boolean) = prefs.setHapticsEnabled(enabled)
     suspend fun setGridColumns(columns: Int) = prefs.setGridColumns(columns)
     suspend fun setThemeMode(mode: ThemeMode) = prefs.setThemeMode(mode)
+    suspend fun setAppLanguage(language: AppLanguage) = prefs.setAppLanguage(language)
 }

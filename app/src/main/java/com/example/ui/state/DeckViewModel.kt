@@ -10,6 +10,7 @@ import com.example.data.local.DeckPrefsData
 import com.example.data.local.DeckProfileEntity
 import com.example.data.local.PcHostEntity
 import com.example.data.local.ShortcutEntity
+import com.example.data.model.AppLanguage
 import com.example.data.model.ConnectionSnapshot
 import com.example.data.model.ConnectionState
 import com.example.data.model.DeckTab
@@ -596,6 +597,11 @@ class DeckViewModel(application: Application) : AndroidViewModel(application) {
     fun setThemeMode(mode: ThemeMode) {
         emitHapticIfEnabled()
         viewModelScope.launch { repository.setThemeMode(mode) }
+    }
+
+    fun setAppLanguage(language: AppLanguage) {
+        emitHapticIfEnabled()
+        viewModelScope.launch { repository.setAppLanguage(language) }
     }
 
     private fun emitHapticIfEnabled() {

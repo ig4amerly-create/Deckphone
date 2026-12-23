@@ -72,7 +72,7 @@ fun MediaConsoleCard(
     }
     val subtitleText = when {
         media.artist.isNotBlank() -> media.artist
-        isConnected -> if (media.isPlaying) "Reproduciendo en tu PC" else "Listo para controlar música"
+        isConnected -> if (media.isPlaying) stringResource(R.string.media_playing_pc) else stringResource(R.string.media_ready)
         else -> stringResource(R.string.media_connect_prompt)
     }
 

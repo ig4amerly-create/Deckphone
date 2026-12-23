@@ -1,5 +1,8 @@
 package com.example
 
+import android.content.res.Configuration
+import android.content.res.Resources
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -48,6 +51,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -58,7 +62,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -66,6 +73,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.local.PcHostEntity
 import com.example.data.local.ShortcutEntity
+import com.example.data.model.AppLanguage
 import com.example.data.model.DeckTab
 import com.example.ui.components.PcHostDialog
 import com.example.ui.components.ShortcutEditorSheet
@@ -77,6 +85,7 @@ import com.example.ui.state.DeckViewModel
 import com.example.ui.theme.DeckPCTheme
 import com.example.ui.theme.LocalDeckColors
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -96,14 +105,60 @@ class MainActivity : ComponentActivity() {
                 onDispose { }
             }
 
-            DeckPCTheme(themeMode = state.prefs.themeMode) {
-                DeckAppRoot(
-                    viewModel = viewModel,
-                    state = state
-                )
+            ProvideAppLanguage(language = state.prefs.appLanguage) {
+                DeckPCTheme(themeMode = state.prefs.themeMode) {
+                    DeckAppRoot(
+                        viewModel = viewModel,
+                        state = state
+                    )
+                }
             }
         }
     }
+}
+
+@Composable
+private fun ProvideAppLanguage(
+    language: AppLanguage,
+    content: @Composable () -> Unit
+) {
+    val baseContext = LocalContext.current
+    val baseConfig = LocalConfiguration.current
+
+    val targetLocale = remember(language) {
+        when (language) {
+            AppLanguage.SYSTEM -> {
+                val sysConfig = Resources.getSystem().configuration
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    sysConfig.locales[0]
+                } else {
+                    @Suppress("DEPRECATION")
+                    sysConfig.locale
+                } ?: Locale.getDefault()
+            }
+            AppLanguage.SPANISH -> Locale("es")
+            AppLanguage.ENGLISH -> Locale("en")
+            AppLanguage.PORTUGUESE -> Locale("pt")
+        }
+    }
+
+    val localizedConfig = remember(baseConfig, targetLocale) {
+        Configuration(baseConfig).apply {
+            setLocale(targetLocale)
+            setLayoutDirection(targetLocale)
+        }
+    }
+
+    val localizedContext = remember(baseContext, localizedConfig) {
+        baseContext.createConfigurationContext(localizedConfig)
+    }
+
+    CompositionLocalProvider(
+        LocalContext provides localizedContext,
+        LocalConfiguration provides localizedConfig,
+        LocalResources provides localizedContext.resources,
+        content = content
+    )
 }
 
 private data class NavItemSpec(
@@ -422,6 +477,7 @@ private fun TabContent(
                 onSetHaptics = { viewModel.setHapticsEnabled(it) },
                 onSetColumns = { viewModel.setGridColumns(it) },
                 onSetTheme = { viewModel.setThemeMode(it) },
+                onSetLanguage = { viewModel.setAppLanguage(it) },
                 onNotify = onNotify
             )
         }

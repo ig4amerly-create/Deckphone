@@ -203,9 +203,9 @@ private fun MediaArtworkCard(
         ) {
             Text(
                 text = when {
-                    isConnected && state.media.isPlaying -> "EN REPRODUCCIÓN"
-                    isConnected -> "PAUSADO"
-                    else -> "SIN CONEXIÓN"
+                    isConnected && state.media.isPlaying -> stringResource(R.string.media_state_playing)
+                    isConnected -> stringResource(R.string.media_state_paused)
+                    else -> stringResource(R.string.media_state_disconnected)
                 },
                 style = MaterialTheme.typography.labelMedium,
                 color = if (isConnected && state.media.isPlaying) {
@@ -244,7 +244,7 @@ private fun MediaTrackHeader(
         Text(
             text = when {
                 state.media.artist.isNotBlank() -> state.media.artist
-                isConnected -> state.activePc?.alias ?: "PC conectado"
+                isConnected -> state.activePc?.alias ?: stringResource(R.string.media_pc_connected)
                 else -> stringResource(R.string.media_connect_prompt)
             },
             style = MaterialTheme.typography.bodyMedium,
@@ -402,7 +402,7 @@ private fun MediaVolumeConsole(
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = if (state.media.isMuted) "SILENCIADO" else "${state.media.volume}%",
+                text = if (state.media.isMuted) stringResource(R.string.media_muted_badge) else "${state.media.volume}%",
                 style = MaterialTheme.typography.labelMedium,
                 color = if (state.media.isMuted) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
             )

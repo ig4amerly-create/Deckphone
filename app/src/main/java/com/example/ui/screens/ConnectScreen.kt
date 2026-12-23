@@ -73,6 +73,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.local.PcHostEntity
+import com.example.data.model.AppLanguage
 import com.example.data.model.ConnectionState
 import com.example.data.model.DiscoveredPc
 import com.example.data.model.ThemeMode
@@ -98,6 +99,7 @@ fun ConnectScreen(
     onSetHaptics: (Boolean) -> Unit,
     onSetColumns: (Int) -> Unit,
     onSetTheme: (ThemeMode) -> Unit,
+    onSetLanguage: (AppLanguage) -> Unit,
     onNotify: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -344,9 +346,9 @@ fun ConnectScreen(
                         if (state.isScanningWifi) {
                             CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Detener")
+                            Text(stringResource(R.string.action_stop))
                         } else {
-                            Text("Buscar")
+                            Text(stringResource(R.string.action_search))
                         }
                     }
                 }
@@ -386,7 +388,7 @@ fun ConnectScreen(
                                 )
                             }
                             Text(
-                                text = "Vincular",
+                                text = stringResource(R.string.action_link),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -499,7 +501,7 @@ fun ConnectScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.ContentCopy,
-                            contentDescription = "Copiar comando",
+                            contentDescription = stringResource(R.string.action_copy_command),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp)
                         )
@@ -546,7 +548,11 @@ fun ConnectScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = if (showScriptSource) "Ocultar código" else "Ver ${selectedPlatform.filename}",
+                        text = if (showScriptSource) {
+                            stringResource(R.string.action_hide_code)
+                        } else {
+                            stringResource(R.string.action_view_file, selectedPlatform.filename)
+                        },
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -636,7 +642,12 @@ fun ConnectScreen(
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
                         listOf(
                             ThemeMode.DARK to stringResource(R.string.prefs_theme_dark),
                             ThemeMode.LIGHT to stringResource(R.string.prefs_theme_light),
@@ -646,6 +657,34 @@ fun ConnectScreen(
                                 selected = state.prefs.themeMode == mode,
                                 onClick = { onSetTheme(mode) },
                                 label = { Text(label) }
+                            )
+                        }
+                    }
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = stringResource(R.string.prefs_language),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        AppLanguage.entries.forEach { lang ->
+                            val label = if (lang == AppLanguage.SYSTEM) {
+                                stringResource(R.string.prefs_language_system)
+                            } else {
+                                lang.nativeLabel
+                            }
+                            FilterChip(
+                                selected = state.prefs.appLanguage == lang,
+                                onClick = { onSetLanguage(lang) },
+                                label = { Text(label) },
+                                modifier = Modifier.testTag("lang_chip_${lang.key}")
                             )
                         }
                     }
@@ -844,7 +883,11 @@ private fun QuickConnectGuideCard(
             }
             Icon(
                 imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                contentDescription = if (expanded) "Ocultar guía" else "Mostrar guía",
+                contentDescription = if (expanded) {
+                    stringResource(R.string.action_hide_guide)
+                } else {
+                    stringResource(R.string.action_show_guide)
+                },
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }

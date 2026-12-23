@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeckPC</string>
+
+    <!-- Navigation -->
+    <string name="nav_panel">Panel</string>
+    <string name="nav_media">Music</string>
+    <string name="nav_shortcuts">Shortcuts</string>
+    <string name="nav_connect">Connect</string>
+
+    <!-- Connection status -->
+    <string name="status_connected">Connected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_disconnected">Offline</string>
+    <string name="status_error">Network error</string>
+    <string name="status_no_pc_configured">No PC linked</string>
+
+    <!-- Main Panel -->
+    <string name="panel_keep_screen_on">Keep screen awake</string>
+    <string name="panel_edit_mode">Edit mode</string>
+    <string name="panel_add_shortcut">New shortcut</string>
+    <string name="panel_empty_title">No shortcuts in this profile</string>
+    <string name="panel_empty_desc">Add your first keyboard shortcut to start controlling your PC with one tap.</string>
+    <string name="panel_connect_hint">Connect your PC in the Connect tab to send live commands.</string>
+
+    <!-- Media controls -->
+    <string name="media_title">Music control</string>
+    <string name="media_no_track">Nothing playing</string>
+    <string name="media_connect_prompt">Link your PC to view and control current playback</string>
+    <string name="media_previous">Previous track</string>
+    <string name="media_play_pause">Play or pause</string>
+    <string name="media_play">Play</string>
+    <string name="media_pause">Pause</string>
+    <string name="media_next">Next track</string>
+    <string name="media_stop">Stop</string>
+    <string name="media_shuffle">Shuffle</string>
+    <string name="media_repeat">Repeat</string>
+    <string name="media_volume">Volume</string>
+    <string name="media_mute">Mute</string>
+    <string name="media_unmute">Unmute</string>
+    <string name="media_volume_down">Volume down</string>
+    <string name="media_volume_up">Volume up</string>
+    <string name="media_system_audio">PC Audio</string>
+    <string name="media_state_playing">PLAYING</string>
+    <string name="media_state_paused">PAUSED</string>
+    <string name="media_state_disconnected">OFFLINE</string>
+    <string name="media_playing_pc">Playing on your PC</string>
+    <string name="media_ready">Ready to control music</string>
+    <string name="media_pc_connected">PC connected</string>
+    <string name="media_muted_badge">MUTED</string>
+
+    <!-- Shortcuts -->
+    <string name="shortcuts_title">Shortcuts &amp; profiles</string>
+    <string name="shortcuts_search_hint">Search shortcut or key…</string>
+    <string name="shortcuts_new_profile">New profile</string>
+    <string name="shortcuts_edit">Edit</string>
+    <string name="shortcuts_delete">Delete</string>
+    <string name="shortcuts_save">Save shortcut</string>
+    <string name="shortcuts_cancel">Cancel</string>
+    <string name="shortcuts_create_title">Create shortcut</string>
+    <string name="shortcuts_edit_title">Edit shortcut</string>
+    <string name="shortcuts_name_label">Button label</string>
+    <string name="shortcuts_name_placeholder">e.g. Mute mic</string>
+    <string name="shortcuts_modifiers_label">Modifiers</string>
+    <string name="shortcuts_key_label">Main key</string>
+    <string name="shortcuts_key_placeholder">e.g. M, C, F11, Space</string>
+    <string name="shortcuts_icon_label">Icon</string>
+    <string name="shortcuts_color_label">Accent color</string>
+    <string name="shortcuts_profile_label">Profile</string>
+    <string name="shortcuts_preview_label">Preview</string>
+    <string name="shortcuts_all">All</string>
+    <string name="shortcuts_delete_confirm_title">Delete shortcut?</string>
+    <string name="shortcuts_delete_confirm_desc">This will remove the button from your control deck.</string>
+    <string name="shortcuts_empty_search">No shortcuts matched your search.</string>
+
+    <!-- General actions -->
+    <string name="action_save">Save</string>
+    <string name="action_create">Create</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_search">Scan</string>
+    <string name="action_link">Link</string>
+    <string name="action_copy_command">Copy command</string>
+    <string name="action_hide_code">Hide code</string>
+    <string name="action_view_file">View %1$s</string>
+    <string name="action_show_guide">Show guide</string>
+    <string name="action_hide_guide">Hide guide</string>
+    <string name="action_delete_named">Delete “%1$s”</string>
+
+    <!-- Profiles -->
+    <string name="profile_dialog_title">Create profile</string>
+    <string name="profile_name_label">Profile name</string>
+    <string name="profile_name_placeholder">e.g. Streaming, Design</string>
+    <string name="profile_delete_confirm">Delete this profile and all its shortcuts?</string>
+
+    <!-- Connect PC -->
+    <string name="connect_title">Connect PC</string>
+    <string name="connect_subtitle">Local Wi-Fi control with zero cloud dependency</string>
+    <string name="connect_add_pc">Add PC</string>
+    <string name="connect_edit_pc">Edit PC</string>
+    <string name="connect_alias_label">Computer name</string>
+    <string name="connect_alias_placeholder">e.g. Desk PC</string>
+    <string name="connect_host_label">IP address or host</string>
+    <string name="connect_host_placeholder">e.g. 192.168.1.42</string>
+    <string name="connect_port_label">Port</string>
+    <string name="connect_token_label">Security token (optional)</string>
+    <string name="connect_token_placeholder">Leave blank if no PIN is set</string>
+    <string name="connect_test">Test connection</string>
+    <string name="connect_discover">Scan Wi-Fi</string>
+    <string name="connect_discovering">Scanning for DeckPC hosts…</string>
+    <string name="connect_no_discovered">No local servers found on your Wi-Fi yet.</string>
+    <string name="connect_saved_pcs">Saved computers</string>
+    <string name="connect_no_pcs_title">No PC configured</string>
+    <string name="connect_no_pcs_desc">Add your computer\'s local IP or scan your Wi-Fi network.</string>
+    <string name="connect_script_title">Server for any terminal</string>
+    <string name="connect_script_desc">No Python or extra setup. Choose PowerShell (Windows), Node.js, or Bash (macOS/Linux).</string>
+    <string name="connect_copy_script">Copy script</string>
+    <string name="connect_share_script">Share</string>
+    <string name="connect_script_copied">Script copied to clipboard</string>
+    <string name="connect_command_copied">Command copied</string>
+    <string name="connect_active">Active</string>
+    <string name="connect_reconnect">Reconnect</string>
+    <string name="connect_disconnect">Disconnect</string>
+    <string name="connect_guide_title">Quick connection guide</string>
+    <string name="connect_guide_subtitle">4 steps to pair your computer</string>
+    <string name="connect_guide_step1_title">Same Wi-Fi network</string>
+    <string name="connect_guide_step1_desc">Connect both this phone and your computer to the same Wi-Fi.</string>
+    <string name="connect_guide_step2_title">Run the script in your terminal</string>
+    <string name="connect_guide_step2_desc">Pick PowerShell (Windows), Node.js, or Bash (Mac/Linux) below, save the file, and run it. No Python needed.</string>
+    <string name="connect_guide_step3_title">Check the IP address</string>
+    <string name="connect_guide_step3_desc">Your PC terminal will print an address like 192.168.1.42:8765.</string>
+    <string name="connect_guide_step4_title">Pair and test</string>
+    <string name="connect_guide_step4_desc">Tap “Add PC”, enter that IP address, and press “Test connection”.</string>
+    <string name="connect_guide_tip">Can\'t connect? Allow port 8765 through your PC firewall and make sure both devices share the same network.</string>
+
+    <!-- Preferences -->
+    <string name="prefs_title">Panel preferences</string>
+    <string name="prefs_keep_screen">Keep screen awake</string>
+    <string name="prefs_keep_screen_desc">Great when keeping your phone mounted on a desk stand</string>
+    <string name="prefs_haptics">Haptic feedback</string>
+    <string name="prefs_haptics_desc">Subtle vibration when tapping deck buttons</string>
+    <string name="prefs_columns">Button columns</string>
+    <string name="prefs_columns_auto">Auto</string>
+    <string name="prefs_theme">Visual theme</string>
+    <string name="prefs_theme_dark">Dark</string>
+    <string name="prefs_theme_light">Light</string>
+    <string name="prefs_theme_system">System</string>
+    <string name="prefs_language">Language</string>
+    <string name="prefs_language_system">System</string>
+</resources>

@@ -20,6 +20,18 @@ enum class ThemeMode(val key: String) {
     }
 }
 
+enum class AppLanguage(val key: String, val nativeLabel: String) {
+    SPANISH("es", "Español"),
+    ENGLISH("en", "English"),
+    PORTUGUESE("pt", "Português"),
+    SYSTEM("system", "Sistema");
+
+    companion object {
+        fun fromKey(key: String?): AppLanguage =
+            entries.firstOrNull { it.key == key } ?: SPANISH
+    }
+}
+
 enum class ConnectionState {
     NO_PC,
     DISCONNECTED,

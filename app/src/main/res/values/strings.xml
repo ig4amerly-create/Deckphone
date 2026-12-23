@@ -41,6 +41,13 @@
     <string name="media_volume_down">Bajar volumen</string>
     <string name="media_volume_up">Subir volumen</string>
     <string name="media_system_audio">Audio del PC</string>
+    <string name="media_state_playing">EN REPRODUCCIÓN</string>
+    <string name="media_state_paused">PAUSADO</string>
+    <string name="media_state_disconnected">SIN CONEXIÓN</string>
+    <string name="media_playing_pc">Reproduciendo en tu PC</string>
+    <string name="media_ready">Listo para controlar música</string>
+    <string name="media_pc_connected">PC conectado</string>
+    <string name="media_muted_badge">SILENCIADO</string>
 
     <!-- Atajos -->
     <string name="shortcuts_title">Atajos y perfiles</string>
@@ -65,6 +72,19 @@
     <string name="shortcuts_delete_confirm_title">¿Eliminar atajo?</string>
     <string name="shortcuts_delete_confirm_desc">Esta acción quitará el botón de tu panel de control.</string>
     <string name="shortcuts_empty_search">No se encontraron atajos para esta búsqueda.</string>
+
+    <!-- Acciones generales -->
+    <string name="action_save">Guardar</string>
+    <string name="action_create">Crear</string>
+    <string name="action_stop">Detener</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_link">Vincular</string>
+    <string name="action_copy_command">Copiar comando</string>
+    <string name="action_hide_code">Ocultar código</string>
+    <string name="action_view_file">Ver %1$s</string>
+    <string name="action_show_guide">Mostrar guía</string>
+    <string name="action_hide_guide">Ocultar guía</string>
+    <string name="action_delete_named">Eliminar «%1$s»</string>
 
     <!-- Perfiles -->
     <string name="profile_dialog_title">Crear perfil</string>
@@ -124,4 +144,6 @@
     <string name="prefs_theme_dark">Oscuro</string>
     <string name="prefs_theme_light">Claro</string>
     <string name="prefs_theme_system">Sistema</string>
+    <string name="prefs_language">Idioma</string>
+    <string name="prefs_language_system">Sistema</string>
 </resources>

@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.data.model.AppLanguage
 import com.example.data.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -20,6 +21,7 @@ data class DeckPrefsData(
     val hapticsEnabled: Boolean = true,
     val gridColumns: Int = 0, // 0 = Auto, 2, 3, 4
     val themeMode: ThemeMode = ThemeMode.DARK,
+    val appLanguage: AppLanguage = AppLanguage.SPANISH,
     val activeProfileId: Long = 0L,
     val activePcId: Long = 0L
 )
@@ -32,6 +34,7 @@ class DeckPreferences(context: Context) {
         val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
         val GRID_COLUMNS = intPreferencesKey("grid_columns")
         val THEME_MODE = stringPreferencesKey("theme_mode")
+        val APP_LANGUAGE = stringPreferencesKey("app_language")
         val ACTIVE_PROFILE_ID = longPreferencesKey("active_profile_id")
         val ACTIVE_PC_ID = longPreferencesKey("active_pc_id")
     }
@@ -42,6 +45,7 @@ class DeckPreferences(context: Context) {
             hapticsEnabled = prefs[Keys.HAPTICS_ENABLED] ?: true,
             gridColumns = (prefs[Keys.GRID_COLUMNS] ?: 0).coerceIn(0, 4),
             themeMode = ThemeMode.fromKey(prefs[Keys.THEME_MODE]),
+            appLanguage = AppLanguage.fromKey(prefs[Keys.APP_LANGUAGE]),
             activeProfileId = prefs[Keys.ACTIVE_PROFILE_ID] ?: 0L,
             activePcId = prefs[Keys.ACTIVE_PC_ID] ?: 0L
         )
@@ -61,6 +65,10 @@ class DeckPreferences(context: Context) {
 
     suspend fun setThemeMode(mode: ThemeMode) {
         dataStore.edit { it[Keys.THEME_MODE] = mode.key }
+    }
+
+    suspend fun setAppLanguage(language: AppLanguage) {
+        dataStore.edit { it[Keys.APP_LANGUAGE] = language.key }
     }
 
     suspend fun setActiveProfileId(profileId: Long) {

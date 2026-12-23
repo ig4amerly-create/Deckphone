@@ -126,7 +126,7 @@ fun PcHostDialog(
                 },
                 modifier = Modifier.testTag("save_pc_button")
             ) {
-                Text("Guardar")
+                Text(stringResource(R.string.action_save))
             }
         }
     )
